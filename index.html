@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>$ARTMS — Artemis II Mission · First Crewed Lunar Mission Since 1972 · Solana</title>
+<meta name="description" content="$ARTMS on Solana. Born the night Artemis II launched — first crewed lunar mission since 1972. Real-time mission tracker, live countdown, crew profiles."/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMDMwMTBhIiByeD0iNiIvPgogIDxwYXRoIGQ9Ik0xNiA0IEMxNiA0IDEwIDEwIDEwIDE4IEwxMyAxOCBMMTMgMjIgQzEzIDIzIDE0IDI0IDE2IDI0IEMxOCAyNCAxOSAyMyAxOSAyMiBMMTkgMTggTDIyIDE4IEMyMiAxMCAxNiA0IDE2IDRaIiBmaWxsPSIjZDRhODQzIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNCIgcj0iMi41IiBmaWxsPSIjMDMwMTBhIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNCIgcj0iMi41IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZmMzZjciIHN0cm9rZS13aWR0aD0iMSIvPgogIDxjaXJjbGUgY3g9IjE1IiBjeT0iMTMiIHI9IjAuOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjUpIi8+CiAgPHBhdGggZD0iTTEzIDE4IEw5IDIzIEwxMyAyMVoiIGZpbGw9IiNiODkwMmYiLz4KICA8cGF0aCBkPSJNMTkgMTggTDIzIDIzIEwxOSAyMVoiIGZpbGw9IiNiODkwMmYiLz4KICA8ZWxsaXBzZSBjeD0iMTYiIGN5PSIyNiIgcng9IjIuNSIgcnk9IjMuNSIgZmlsbD0iI2ZmOGMyMCIgb3BhY2l0eT0iMC45Ii8+CiAgPGVsbGlwc2UgY3g9IjE2IiBjeT0iMjciIHJ4PSIxLjUiIHJ5PSIyLjUiIGZpbGw9IiNmZmNjMDAiLz4KICA8ZWxsaXBzZSBjeD0iMTYiIGN5PSIyNy41IiByeD0iMC44IiByeT0iMS41IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjgiLz4KICA8Y2lyY2xlIGN4PSI1IiBjeT0iNiIgcj0iMC42IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44Ii8+CiAgPGNpcmNsZSBjeD0iMjciIGN5PSI5IiByPSIwLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI3IiBjeT0iMjUiIHI9IjAuNCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iNCIgcj0iMC40IiBmaWxsPSIjZDRhODQzIiBvcGFjaXR5PSIwLjgiLz4KICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjI2IiByPSIwLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+"/>
+<link rel="shortcut icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMDMwMTBhIiByeD0iNiIvPgogIDxwYXRoIGQ9Ik0xNiA0IEMxNiA0IDEwIDEwIDEwIDE4IEwxMyAxOCBMMTMgMjIgQzEzIDIzIDE0IDI0IDE2IDI0IEMxOCAyNCAxOSAyMyAxOSAyMiBMMTkgMTggTDIyIDE4IEMyMiAxMCAxNiA0IDE2IDRaIiBmaWxsPSIjZDRhODQzIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNCIgcj0iMi41IiBmaWxsPSIjMDMwMTBhIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNCIgcj0iMi41IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ZmMzZjciIHN0cm9rZS13aWR0aD0iMSIvPgogIDxjaXJjbGUgY3g9IjE1IiBjeT0iMTMiIHI9IjAuOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjUpIi8+CiAgPHBhdGggZD0iTTEzIDE4IEw5IDIzIEwxMyAyMVoiIGZpbGw9IiNiODkwMmYiLz4KICA8cGF0aCBkPSJNMTkgMTggTDIzIDIzIEwxOSAyMVoiIGZpbGw9IiNiODkwMmYiLz4KICA8ZWxsaXBzZSBjeD0iMTYiIGN5PSIyNiIgcng9IjIuNSIgcnk9IjMuNSIgZmlsbD0iI2ZmOGMyMCIgb3BhY2l0eT0iMC45Ii8+CiAgPGVsbGlwc2UgY3g9IjE2IiBjeT0iMjciIHJ4PSIxLjUiIHJ5PSIyLjUiIGZpbGw9IiNmZmNjMDAiLz4KICA8ZWxsaXBzZSBjeD0iMTYiIGN5PSIyNy41IiByeD0iMC44IiByeT0iMS41IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjgiLz4KICA8Y2lyY2xlIGN4PSI1IiBjeT0iNiIgcj0iMC42IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44Ii8+CiAgPGNpcmNsZSBjeD0iMjciIGN5PSI5IiByPSIwLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYiLz4KICA8Y2lyY2xlIGN4PSI3IiBjeT0iMjUiIHI9IjAuNCIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iNCIgcj0iMC40IiBmaWxsPSIjZDRhODQzIiBvcGFjaXR5PSIwLjgiLz4KICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjI2IiByPSIwLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="enhance.css"/>
+</head>
+<body>
+
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-sym">☽</span>
+    <span class="nav-logo-txt">$ARTMS</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#mission" class="nav-link">Live Mission</a></li>
+    <li><a href="#story" class="nav-link">Story</a></li>
+    <li><a href="#crew" class="nav-link">Crew</a></li>
+    <li><a href="#roadmap" class="nav-link">Roadmap</a></li>
+    <li><a href="#tokenomics" class="nav-link">Tokenomics</a></li>
+    <li><a href="https://pump.fun" target="_blank" class="nav-buy">Buy $ARTMS ↗</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas class="hero-cosmos" id="heroCanvas"></canvas>
+
+  <!-- Rocket photo — full bleed background -->
+  <div class="hero-rocket-wrap">
+    <img class="hero-rocket-img" id="rocketPic" alt="SLS Artemis II rocket on launch pad"/>
+    <div class="hero-rocket-vignette"></div>
+  </div>
+
+  <!-- Animated Earth + orbiting rocket canvas -->
+  <canvas class="hero-orbit-canvas" id="heroOrbitCanvas"></canvas>
+
+  <!-- Left content -->
+  <div class="hero-content">
+    <div class="hero-eyebrow" data-anim="fade-up" data-delay="0">
+      <span class="eyebrow-dot"></span>LIVE NOW · SOLANA · ARTEMIS II
+    </div>
+
+    <div class="hero-headline" data-anim="fade-up" data-delay="100">
+      <h1 class="hero-h1">
+        <span class="h1-arte">ARTE</span><span class="h1-mis">MIS</span>
+      </h1>
+      <div class="hero-tagline-row">
+        <div class="hero-rule"></div>
+        <span class="hero-tagline-txt">$ARTMS</span>
+        <div class="hero-rule"></div>
+      </div>
+    </div>
+
+    <p class="hero-desc" data-anim="fade-up" data-delay="220">
+      First crewed lunar mission since Apollo 17.<br/>
+      <strong>April 1, 2026.</strong> <em>History launched. So did we.</em>
+    </p>
+
+    <div class="hero-live" data-anim="fade-up" data-delay="340">
+      <span class="live-pill"><span class="live-dot"></span>MISSION LIVE</span>
+      <span class="live-text" id="heroLiveText">Artemis II · Day 2 · Translunar Injection</span>
+    </div>
+
+    <!-- Splashdown countdown -->
+    <div class="hero-countdown" data-anim="fade-up" data-delay="440">
+      <div class="hcd-label">SPLASHDOWN IN</div>
+      <div class="hcd-timer">
+        <div class="hcd-unit"><span class="hcd-val" id="cdDays">00</span><span class="hcd-lbl">DAYS</span></div>
+        <div class="hcd-colon">:</div>
+        <div class="hcd-unit"><span class="hcd-val" id="cdHours">00</span><span class="hcd-lbl">HRS</span></div>
+        <div class="hcd-colon">:</div>
+        <div class="hcd-unit"><span class="hcd-val" id="cdMins">00</span><span class="hcd-lbl">MIN</span></div>
+        <div class="hcd-colon">:</div>
+        <div class="hcd-unit"><span class="hcd-val" id="cdSecs">00</span><span class="hcd-lbl">SEC</span></div>
+      </div>
+      <div class="hcd-sublabel">April 10, 2026 · Pacific Ocean</div>
+    </div>
+
+    <div class="hero-ctas" data-anim="fade-up" data-delay="520">
+      <a href="https://pump.fun" target="_blank" class="btn-gold">
+        Buy $ARTMS
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+      <a href="#mission" class="btn-ghost">Track Mission Live</a>
+    </div>
+
+    <div class="hero-ministats" data-anim="fade-up" data-delay="600">
+      <div class="ms-item"><span class="ms-val" id="msDay">2</span><span class="ms-lbl">Mission Day</span></div>
+      <div class="ms-sep"></div>
+      <div class="ms-item"><span class="ms-val" id="msPct">35%</span><span class="ms-lbl">Journey Complete</span></div>
+      <div class="ms-sep"></div>
+      <div class="ms-item"><span class="ms-val">4</span><span class="ms-lbl">Crew Aboard</span></div>
+      <div class="ms-sep"></div>
+      <div class="ms-item"><span class="ms-val">238K</span><span class="ms-lbl">Miles to Moon</span></div>
+    </div>
+  </div>
+
+  <div class="hero-scroll"><div class="scroll-mouse"><div class="scroll-whl"></div></div><span>explore</span></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ti"><span class="ti-dot">●</span> Artemis II launched April 1, 2026</span><span class="ti-sep">✦</span>
+    <span class="ti">First crewed lunar mission since Apollo 17 — 54 years later</span><span class="ti-sep">✦</span>
+    <span class="ti">Orion "Integrity" · 4 crew · 10-day mission</span><span class="ti-sep">✦</span>
+    <span class="ti">Lunar flyby April 6 · Splashdown April 10, Pacific Ocean</span><span class="ti-sep">✦</span>
+    <span class="ti">$ARTMS born the night humanity returned to the Moon</span><span class="ti-sep">✦</span>
+    <span class="ti"><span class="ti-dot">●</span> Artemis II launched April 1, 2026</span><span class="ti-sep">✦</span>
+    <span class="ti">First crewed lunar mission since Apollo 17 — 54 years later</span><span class="ti-sep">✦</span>
+    <span class="ti">Orion "Integrity" · 4 crew · 10-day mission</span><span class="ti-sep">✦</span>
+    <span class="ti">Lunar flyby April 6 · Splashdown April 10, Pacific Ocean</span><span class="ti-sep">✦</span>
+    <span class="ti">$ARTMS born the night humanity returned to the Moon</span><span class="ti-sep">✦</span>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="sec mission-sec" id="mission">
+  <div class="sec-head" data-anim="fade-up">
+    <div class="sec-tag"><span class="tag-dot"></span>Live Tracker</div>
+    <h2 class="sec-title">Where Is <em>Orion</em> Right Now?</h2>
+    <p class="sec-sub">Real-time position · Updated every minute · Artemis II Mission</p>
+  </div>
+
+  <div class="space-map-wrap" data-anim="fade-up" data-delay="100">
+    <canvas id="spaceMap"></canvas>
+  </div>
+
+  <div class="phase-bar" data-anim="fade-up" data-delay="180">
+    <div class="pb-item pb-done"><div class="pb-dot pb-dot-done"></div><div class="pb-lbl">Launch<br/><small>Apr 1</small></div></div>
+    <div class="pb-line pb-line-done"></div>
+    <div class="pb-item pb-done"><div class="pb-dot pb-dot-done"></div><div class="pb-lbl">Earth Orbit<br/><small>Apr 1–2</small></div></div>
+    <div class="pb-line pb-line-done"></div>
+    <div class="pb-item pb-active"><div class="pb-dot pb-dot-active"></div><div class="pb-lbl">Translunar<br/><small>Apr 2–5</small></div></div>
+    <div class="pb-line"></div>
+    <div class="pb-item"><div class="pb-dot"></div><div class="pb-lbl">Lunar Flyby<br/><small>Apr 6</small></div></div>
+    <div class="pb-line"></div>
+    <div class="pb-item"><div class="pb-dot"></div><div class="pb-lbl">Return<br/><small>Apr 7–9</small></div></div>
+    <div class="pb-line"></div>
+    <div class="pb-item"><div class="pb-dot"></div><div class="pb-lbl">Splashdown<br/><small>Apr 10</small></div></div>
+  </div>
+
+  <div class="mstat-grid" data-anim="fade-up" data-delay="260">
+    <div class="mstat"><div class="mstat-icon"><svg viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="22" rx="3" stroke="currentColor" stroke-width="1.4"/><line x1="4" y1="13" x2="28" y2="13" stroke="currentColor" stroke-width="1.4"/><line x1="10" y1="3" x2="10" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="22" y1="3" x2="22" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="9" y="17" width="5" height="5" rx="1" fill="currentColor" opacity="0.6"/></svg></div><div class="mstat-val" id="mstatDay">2</div><div class="mstat-lbl">Mission Day</div><div class="mstat-sub">of 10</div></div>
+    <div class="mstat"><div class="mstat-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4C16 4 10 10 10 18L13 18L13 22C13 23 14 24 16 24C18 24 19 23 19 22L19 18L22 18C22 10 16 4 16 4Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 18L9 23L13 21Z" fill="currentColor" opacity="0.5"/><path d="M19 18L23 23L19 21Z" fill="currentColor" opacity="0.5"/><ellipse cx="16" cy="26.5" rx="2" ry="3" fill="currentColor" opacity="0.35"/></svg></div><div class="mstat-val sm" id="mstatPhase">Translunar</div><div class="mstat-lbl">Phase</div><div class="mstat-sub" id="mstatStatus">En route to Moon</div></div>
+    <div class="mstat"><div class="mstat-icon"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="5" stroke="currentColor" stroke-width="1.4"/><line x1="16" y1="4" x2="16" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="16" y1="24" x2="16" y2="28" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="4" y1="16" x2="8" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="24" y1="16" x2="28" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="7.8" y1="7.8" x2="10.6" y2="10.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><line x1="21.4" y1="21.4" x2="24.2" y2="24.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div><div class="mstat-val sm">Nominal</div><div class="mstat-lbl">Systems</div><div class="mstat-sub">All green</div></div>
+    <div class="mstat"><div class="mstat-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M4 20 Q8 14 16 18 Q24 22 28 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M4 24 Q8 18 16 22 Q24 26 28 20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.55"/><circle cx="16" cy="10" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M13 8 Q16 5 19 8" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/></svg></div><div class="mstat-val sm">Apr 10</div><div class="mstat-lbl">Splashdown</div><div class="mstat-sub">Pacific Ocean</div></div>
+  </div>
+
+  <div class="mission-log" data-anim="fade-up" data-delay="340">
+    <div class="log-head">
+      <div class="log-head-left"><span class="log-live-dot"></span><span>Mission Control Log</span></div>
+      <div class="log-timestamp" id="logTs"></div>
+    </div>
+    <div class="log-body" id="logBody"></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="sec story-sec" id="story">
+  <div class="story-bg-word" aria-hidden="true">ARTEMIS</div>
+
+  <!-- Two column: stats left, text right -->
+  <div class="story-layout">
+
+    <!-- Left: Visual data cards -->
+    <div class="story-visual-col" data-anim="fade-right">
+
+      <!-- Big mission fact cards -->
+      <div class="story-fact-card sfc-primary">
+        <div class="sfc-icon"><svg viewBox="0 0 40 40" fill="none"><path d="M20 4C20 4 12 12 12 22L16 22L16 27C16 28.5 17.5 30 20 30C22.5 30 24 28.5 24 27L24 22L28 22C28 12 20 4 20 4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 22L11 29L16 26.5Z" fill="currentColor" opacity="0.45"/><path d="M24 22L29 29L24 26.5Z" fill="currentColor" opacity="0.45"/><ellipse cx="20" cy="33" rx="3" ry="4.5" fill="currentColor" opacity="0.3"/><circle cx="20" cy="17" r="3" stroke="currentColor" stroke-width="1.2"/></svg></div>
+        <div class="sfc-num" data-count="54">0</div>
+        <div class="sfc-unit">YEARS</div>
+        <div class="sfc-desc">Since any human left Earth's orbit</div>
+      </div>
+
+      <div class="story-fact-row">
+        <div class="story-fact-card sfc-sm">
+          <div class="sfc-icon">👨‍🚀</div>
+          <div class="sfc-num-sm">4</div>
+          <div class="sfc-desc">Crew aboard Orion</div>
+        </div>
+        <div class="story-fact-card sfc-sm">
+          <div class="sfc-icon">🌕</div>
+          <div class="sfc-num-sm">238K</div>
+          <div class="sfc-desc">Miles to the Moon</div>
+        </div>
+      </div>
+
+      <div class="story-fact-card sfc-mission">
+        <div class="sfc-mission-label">MISSION</div>
+        <div class="sfc-mission-name">ARTEMIS II</div>
+        <div class="sfc-mission-detail">SLS · Orion "Integrity" · April 1–10, 2026</div>
+        <div class="sfc-mission-bar">
+          <div class="sfc-mission-fill" id="storyMissionFill"></div>
+        </div>
+        <div class="sfc-mission-pct" id="storyMissionPct">Loading...</div>
+      </div>
+
+      <!-- Key firsts badges -->
+      <div class="story-firsts">
+        <div class="story-first-badge">
+          <span class="sfb-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L14.5 8.5L21 9.3L16.5 13.7L17.8 20.2L12 17L6.2 20.2L7.5 13.7L3 9.3L9.5 8.5L12 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+          <div>
+            <div class="sfb-title">First crewed lunar mission</div>
+            <div class="sfb-sub">since Apollo 17 · December 1972</div>
+          </div>
+        </div>
+        <div class="story-first-badge">
+          <span class="sfb-icon"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,2 15,9 22,9 16.5,14 18.5,21 12,17 5.5,21 7.5,14 2,9 9,9" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><line x1="12" y1="6" x2="12" y2="12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+          <div>
+            <div class="sfb-title">3 historic firsts</div>
+            <div class="sfb-sub">1st woman · 1st POC · 1st non-US beyond LEO</div>
+          </div>
+        </div>
+        <div class="story-first-badge">
+          <span class="sfb-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M12 6v12M9 8.5h4.5a2.5 2.5 0 010 5H9m0 0h5a2.5 2.5 0 010 5H9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+          <div>
+            <div class="sfb-title">$ARTMS launched same night</div>
+            <div class="sfb-sub">April 1, 2026 · 22:35 EDT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Text -->
+    <div class="story-text-col">
+      <div class="sec-tag" data-anim="fade-up">The Mission</div>
+      <h2 class="sec-title story-h2" data-anim="fade-up" data-delay="80">
+        The Night<br/>
+        <em class="tgold">History Launched.</em>
+      </h2>
+
+      <p class="story-p" data-anim="fade-up" data-delay="160">
+        On <strong>April 1, 2026</strong>, NASA launched the Space Launch System carrying
+        four astronauts aboard Orion "Integrity" — the first humans to leave low Earth orbit
+        since the final Apollo mission 54 years ago. Destination: the Moon.
+      </p>
+
+      <p class="story-p" data-anim="fade-up" data-delay="220">
+        The Artemis II mission is a 10-day voyage that takes the crew around the far side
+        of the Moon and back. No landing — but closer to the lunar surface than any human
+        since Apollo 17. It is the proving ground for Artemis III, which will land.
+      </p>
+
+      <p class="story-p" data-anim="fade-up" data-delay="280">
+        NASA named this programme <strong>Artemis</strong> — goddess of the Moon, twin of Apollo.
+        When the rocket left the pad at Kennedy Space Center, <strong>$ARTMS went live on Solana
+        at the same moment.</strong> Born under her name. Bound for the same destination.
+      </p>
+
+      <blockquote class="story-bq" data-anim="fade-up" data-delay="340">
+        <span class="bq-q">"</span>
+        We are going back to the Moon — not to visit, but to stay.
+        <span class="bq-q">"</span>
+        <div class="bq-attr">— NASA Administrator, Artemis Programme</div>
+      </blockquote>
+
+      <div class="story-pills" data-anim="fade-up" data-delay="420">
+        <span class="pill">↑ April 1, 2026</span>
+        <span class="pill">◯ Lunar Flyby Apr 6</span>
+        <span class="pill">~ Splashdown Apr 10</span>
+        <span class="pill">◎ On Solana</span>
+        <span class="pill">★ 54yr milestone</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREW -->
+<section class="sec crew-sec" id="crew">
+  <div class="sec-head" data-anim="fade-up">
+    <div class="sec-tag">Aboard Orion "Integrity"</div>
+    <h2 class="sec-title">The Crew of <em>Artemis II</em></h2>
+    <p class="sec-sub">Four pioneers rewriting history 238,000 miles from home.</p>
+  </div>
+
+  <div class="crew-grid">
+    <div class="crew-card" data-anim="fade-up" data-delay="0">
+      <div class="cc-img-wrap">
+        <img class="cc-img" id="wisemanImg" alt="Reid Wiseman"/>
+        <div class="cc-img-glow"></div>
+        <div class="cc-img-overlay"><div class="cco-role">Commander</div><div class="cco-flag">🇺🇸</div></div>
+      </div>
+      <div class="cc-body">
+        <div class="cc-name">Reid Wiseman</div>
+        <div class="cc-role">Mission Commander</div>
+        <div class="cc-tags"><span class="cc-tag">NASA</span><span class="cc-tag">Commander</span><span class="cc-tag">Test Pilot</span></div>
+        <p class="cc-bio">Navy test pilot and NASA veteran. Former ISS commander leading the first crewed lunar mission in 54 years. 2 spaceflights, 205 days in space.</p>
+        <div class="cc-stats">
+          <div class="cc-stat"><span class="css-v">2</span><span class="css-l">Spaceflights</span></div>
+          <div class="cc-stat"><span class="css-v">205</span><span class="css-l">Days in orbit</span></div>
+          <div class="cc-stat"><span class="css-v">ISS</span><span class="css-l">Commander</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="crew-card crew-card-gold" data-anim="fade-up" data-delay="130">
+      <div class="cc-historic-ribbon">MAKING HISTORY</div>
+      <div class="cc-img-wrap">
+        <img class="cc-img" id="gloverImg" alt="Victor Glover"/>
+        <div class="cc-img-glow cc-glow-gold"></div>
+        <div class="cc-img-overlay"><div class="cco-role">Pilot</div><div class="cco-flag">🇺🇸</div></div>
+      </div>
+      <div class="cc-body">
+        <div class="cc-name">Victor Glover</div>
+        <div class="cc-role cc-role-gold">Mission Pilot · Historic First</div>
+        <div class="cc-tags"><span class="cc-tag">NASA</span><span class="cc-tag cc-tag-gold">1st Person of Color Beyond LEO</span></div>
+        <p class="cc-bio">First person of color to travel beyond low Earth orbit. Navy fighter pilot and former ISS crew member. 168 days previously in space.</p>
+        <div class="cc-stats">
+          <div class="cc-stat"><span class="css-v">2</span><span class="css-l">Spaceflights</span></div>
+          <div class="cc-stat"><span class="css-v">168+</span><span class="css-l">Days in space</span></div>
+          <div class="cc-stat"><span class="css-v">1st</span><span class="css-l">POC beyond LEO</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="crew-card crew-card-gold" data-anim="fade-up" data-delay="260">
+      <div class="cc-historic-ribbon">MAKING HISTORY</div>
+      <div class="cc-img-wrap">
+        <img class="cc-img" id="kochImg" alt="Christina Koch"/>
+        <div class="cc-img-glow cc-glow-gold"></div>
+        <div class="cc-img-overlay"><div class="cco-role">Specialist</div><div class="cco-flag">🇺🇸</div></div>
+      </div>
+      <div class="cc-body">
+        <div class="cc-name">Christina Koch</div>
+        <div class="cc-role cc-role-gold">Specialist · Historic First</div>
+        <div class="cc-tags"><span class="cc-tag">NASA</span><span class="cc-tag cc-tag-gold">1st Woman Beyond LEO</span></div>
+        <p class="cc-bio">First woman to travel beyond low Earth orbit. Holds the record for longest single spaceflight by a woman — 328 consecutive days aboard the ISS.</p>
+        <div class="cc-stats">
+          <div class="cc-stat"><span class="css-v">2</span><span class="css-l">Spaceflights</span></div>
+          <div class="cc-stat"><span class="css-v">328</span><span class="css-l">Day record</span></div>
+          <div class="cc-stat"><span class="css-v">1st</span><span class="css-l">Woman beyond LEO</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="crew-card crew-card-blue" data-anim="fade-up" data-delay="390">
+      <div class="cc-historic-ribbon cc-ribbon-blue">MAKING HISTORY</div>
+      <div class="cc-img-wrap">
+        <img class="cc-img" id="hansenImg" alt="Jeremy Hansen"/>
+        <div class="cc-img-glow cc-glow-blue"></div>
+        <div class="cc-img-overlay"><div class="cco-role">Specialist</div><div class="cco-flag">🇨🇦</div></div>
+      </div>
+      <div class="cc-body">
+        <div class="cc-name">Jeremy Hansen</div>
+        <div class="cc-role cc-role-blue">Specialist · CSA · Historic</div>
+        <div class="cc-tags"><span class="cc-tag">CSA</span><span class="cc-tag cc-tag-blue">1st Non-US Beyond LEO</span></div>
+        <p class="cc-bio">First non-American to travel beyond low Earth orbit. Canadian Space Agency astronaut and former CF-18 Hornet fighter pilot. Maiden spaceflight.</p>
+        <div class="cc-stats">
+          <div class="cc-stat"><span class="css-v">1st</span><span class="css-l">Spaceflight</span></div>
+          <div class="cc-stat"><span class="css-v">CSA</span><span class="css-l">Agency</span></div>
+          <div class="cc-stat"><span class="css-v">1st</span><span class="css-l">Non-US beyond LEO</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="orion-info-bar" data-anim="fade-up" data-delay="200">
+    <div class="oib-left">
+      <div class="oib-label">SPACECRAFT</div>
+      <div class="oib-name">Orion <em>"Integrity"</em></div>
+      <div class="oib-sub">Named by the crew · Launched April 1, 2026 · 18:35 EDT</div>
+    </div>
+    <div class="oib-stats">
+      <div class="oibs-item"><span class="oibs-v">25,000</span><span class="oibs-l">mph reentry</span></div>
+      <div class="oibs-div"></div>
+      <div class="oibs-item"><span class="oibs-v">10</span><span class="oibs-l">day mission</span></div>
+      <div class="oibs-div"></div>
+      <div class="oibs-item"><span class="oibs-v">240K</span><span class="oibs-l">miles from Earth</span></div>
+      <div class="oibs-div"></div>
+      <div class="oibs-item"><span class="oibs-v">SLS</span><span class="oibs-l">launch vehicle</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="sec roadmap-sec" id="roadmap">
+  <div class="sec-head" data-anim="fade-up">
+    <div class="sec-tag">The Hunt</div>
+    <h2 class="sec-title">Roadmap to <em class="tgold">The Moon</em></h2>
+    <p class="sec-sub">Every milestone tied to the real Artemis II mission.</p>
+  </div>
+  <div class="rm-list">
+    <div class="rm-entry rm-done" data-anim="fade-up" data-delay="0">
+      <div class="rm-left"><div class="rm-ptag">Phase I</div><div class="rm-date">April 1, 2026</div><div class="rm-badge rm-bdone">✓ Complete</div></div>
+      <div class="rm-spine"><div class="rm-line rm-l-top"></div><div class="rm-circle rm-c-done"><svg viewBox="0 0 24 24"><polyline points="5,12 10,17 19,7" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="rm-line rm-l-bot"></div></div>
+      <div class="rm-right"><h3 class="rm-title">The Arrow Is Released</h3><p class="rm-desc">$ARTMS launches alongside the real Artemis II mission. The goddess claims her domain.</p><ul class="rm-ul"><li>$ARTMS deployed on Solana via pump.fun</li><li>Website live with real-time mission tracker</li><li>Twitter/X community launched</li><li>Artemis II lifts off from Kennedy Space Center</li><li>First 100 holders — the vanguard</li></ul></div>
+    </div>
+    <div class="rm-entry rm-active" data-anim="fade-up" data-delay="100">
+      <div class="rm-left"><div class="rm-ptag">Phase II</div><div class="rm-date">Apr 2–5, 2026</div><div class="rm-badge rm-bactive">● In Progress</div></div>
+      <div class="rm-spine"><div class="rm-line rm-l-top"></div><div class="rm-circle rm-c-active"><div class="rm-pulse"></div></div><div class="rm-line rm-l-bot"></div></div>
+      <div class="rm-right"><h3 class="rm-title">En Route to the Moon</h3><p class="rm-desc">As Orion crosses deep space, $ARTMS builds momentum and community.</p><ul class="rm-ul"><li>1,000 holders target — the goddess's army</li><li>CoinGecko &amp; CoinMarketCap listings</li><li>First meme contest — winner featured on site</li><li>Daily mission updates on Twitter/X</li><li>Dexscreener trending push</li></ul></div>
+    </div>
+    <div class="rm-entry" data-anim="fade-up" data-delay="200">
+      <div class="rm-left"><div class="rm-ptag">Phase III</div><div class="rm-date">April 6, 2026</div><div class="rm-badge rm-bfuture">Upcoming</div></div>
+      <div class="rm-spine"><div class="rm-line rm-l-top"></div><div class="rm-circle"></div><div class="rm-line rm-l-bot"></div></div>
+      <div class="rm-right"><h3 class="rm-title">The Goddess Claims the Moon</h3><p class="rm-desc">The lunar flyby moment — the most powerful narrative event of the entire mission.</p><ul class="rm-ul"><li>Live watch party — Artemis II lunar flyby event</li><li>10,000 holders celebration</li><li>Tier 1 CEX outreach begins</li><li>Space &amp; astronomy community partnerships</li><li>Press push — memecoin of the Artemis mission</li></ul></div>
+    </div>
+    <div class="rm-entry" data-anim="fade-up" data-delay="300">
+      <div class="rm-left"><div class="rm-ptag">Phase IV</div><div class="rm-date">April 10, 2026</div><div class="rm-badge rm-bfuture">Upcoming</div></div>
+      <div class="rm-spine"><div class="rm-line rm-l-top"></div><div class="rm-circle"></div><div class="rm-line rm-l-bot"></div></div>
+      <div class="rm-right"><h3 class="rm-title">Splashdown · Victory · New Orbit</h3><p class="rm-desc">Mission ends. Legend begins. Artemis returns — and $ARTMS ascends.</p><ul class="rm-ul"><li>Splashdown celebration — 24hr trading event</li><li>Physical merch drop — engraved goddess coins &amp; apparel</li><li>NFT collection: <em>The Artemis Codex</em></li><li>DAO governance proposal for community treasury</li><li>50,000 holders target</li></ul></div>
+    </div>
+    <div class="rm-entry rm-last" data-anim="fade-up" data-delay="400">
+      <div class="rm-left"><div class="rm-ptag">Phase V</div><div class="rm-date">2026 &amp; Beyond</div><div class="rm-badge rm-bfuture">Eternal</div></div>
+      <div class="rm-spine"><div class="rm-line rm-l-top"></div><div class="rm-circle rm-c-future"></div></div>
+      <div class="rm-right"><h3 class="rm-title">The Hunt Never Ends</h3><p class="rm-desc">As Artemis III prepares to land on the Moon, $ARTMS cements its place in history.</p><ul class="rm-ul"><li>Artemis III Moon landing — next chapter begins</li><li>Top-tier CEX listings across major exchanges</li><li>$ARTMS becomes the coin of space exploration</li><li>International space community adoption</li><li>To the Moon — and we mean it literally</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKENOMICS -->
+<section class="sec token-sec" id="tokenomics">
+  <div class="sec-head" data-anim="fade-up">
+    <div class="sec-tag">Tokenomics</div>
+    <h2 class="sec-title">Fair. Simple. <em class="tgold">Eternal.</em></h2>
+    <p class="sec-sub">No team wallets. No insider allocation. No taxes. Born at liftoff — fair for the whole community.</p>
+  </div>
+  <div class="token-layout">
+    <div class="token-left" data-anim="fade-left">
+      <div class="tl-label">Total Supply</div>
+      <div class="tl-num" data-count="1000000000">0</div>
+      <div class="tl-ticker">$ARTMS</div>
+      <div class="tl-ring-wrap">
+        <canvas id="tokenRing" width="260" height="260"></canvas>
+        <div class="tl-ring-center"><div class="trc-pct">100%</div><div class="trc-lbl">Community</div></div>
+      </div>
+    </div>
+    <div class="token-right" data-anim="fade-right">
+      <div class="tstat-grid">
+        <div class="tstat"><div class="tstat-val">0%</div><div class="tstat-lbl">Buy Tax</div><div class="tstat-note">Forever zero</div></div>
+        <div class="tstat"><div class="tstat-val">0%</div><div class="tstat-lbl">Sell Tax</div><div class="tstat-note">Forever zero</div></div>
+        <div class="tstat"><div class="tstat-val">0%</div><div class="tstat-lbl">Team Wallets</div><div class="tstat-note">No insider allocation</div></div>
+        <div class="tstat"><div class="tstat-val">SOL</div><div class="tstat-lbl">Network</div><div class="tstat-note">Solana blockchain</div></div>
+      </div>
+      <div class="tstat-wide"><div class="tstat-val">100%</div><div class="tstat-lbl">Community Owned</div><div class="tstat-note">Every token belongs to the community. The goddess gives freely — no presale, no team cut, no vesting. Pure democracy of the cosmos.</div></div>
+    </div>
+  </div>
+  <div class="ca-box" data-anim="fade-up" data-delay="200">
+    <div class="ca-inner">
+      <div class="ca-top"><span class="ca-lbl">CONTRACT ADDRESS</span><span class="ca-net-badge">Solana</span></div>
+      <div class="ca-bottom">
+        <span class="ca-addr" id="caAddr">CB68kUS1jaiVLQ2sCHwj7hRAW9kHLgetkTnXfFkCpump</span>
+        <button class="ca-btn" id="caBtn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="9" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M4 3V2a1 1 0 011-1h7a1 1 0 011 1v9a1 1 0 01-1 1h-1" stroke="currentColor" stroke-width="1.2"/></svg>
+          COPY CA
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO BUY -->
+<section class="sec buy-sec" id="buy">
+  <div class="sec-head" data-anim="fade-up">
+    <div class="sec-tag">Join the Hunt</div>
+    <h2 class="sec-title">How to Buy <em class="tgold">$ARTMS</em></h2>
+    <p class="sec-sub">Four steps. Five minutes. Welcome to the goddess's army.</p>
+  </div>
+  <div class="buy-grid">
+    <div class="buy-card" data-anim="fade-up" data-delay="0">
+      <div class="bc-num">01</div>
+      <svg class="bc-icon" viewBox="0 0 64 64" fill="none"><rect x="12" y="18" width="40" height="30" rx="5" stroke="#d4a843" stroke-width="1.5"/><path d="M20 18V14a12 12 0 0124 0v4" stroke="#d4a843" stroke-width="1.5"/><circle cx="32" cy="33" r="5" stroke="#d4a843" stroke-width="1.5"/><line x1="32" y1="38" x2="32" y2="43" stroke="#d4a843" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="bc-title">Get Phantom Wallet</div>
+      <p class="bc-body">Download Phantom or Solflare from their official websites. Create your wallet and securely back up your seed phrase — never share it with anyone, ever.</p>
+      <a href="https://phantom.app" target="_blank" class="bc-link">phantom.app ↗</a>
+    </div>
+    <div class="buy-card" data-anim="fade-up" data-delay="100">
+      <div class="bc-num">02</div>
+      <svg class="bc-icon" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="#d4a843" stroke-width="1.5"/><path d="M32 16v32M24 24l8-8 8 8M24 40l8 8 8-8" stroke="#d4a843" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="bc-title">Buy SOL</div>
+      <p class="bc-body">Purchase Solana (SOL) on Coinbase, Binance, Kraken or any major exchange. Transfer it to your Phantom wallet address to prepare for swapping.</p>
+      <a href="https://coinbase.com" target="_blank" class="bc-link">coinbase.com ↗</a>
+    </div>
+    <div class="buy-card" data-anim="fade-up" data-delay="200">
+      <div class="bc-num">03</div>
+      <svg class="bc-icon" viewBox="0 0 64 64" fill="none"><path d="M32 10L50 50H14L32 10Z" stroke="#d4a843" stroke-width="1.5" stroke-linejoin="round"/><line x1="14" y1="50" x2="50" y2="50" stroke="#d4a843" stroke-width="1.5" stroke-linecap="round"/><circle cx="32" cy="38" r="3" fill="#d4a843"/><line x1="32" y1="22" x2="32" y2="33" stroke="#d4a843" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="bc-title">Go to pump.fun</div>
+      <p class="bc-body">Visit pump.fun and search for $ARTMS or paste the contract address. Connect your Phantom wallet when prompted and review the token details.</p>
+      <a href="https://pump.fun" target="_blank" class="bc-link">pump.fun ↗</a>
+    </div>
+    <div class="buy-card" data-anim="fade-up" data-delay="300">
+      <div class="bc-num">04</div>
+      <svg class="bc-icon" viewBox="0 0 64 64" fill="none"><path d="M32 12C32 12 14 26 14 40a18 18 0 0036 0C50 26 32 12 32 12Z" stroke="#d4a843" stroke-width="1.5"/><path d="M25 46Q32 52 39 46" stroke="#d4a843" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="32" cy="24" r="2.5" fill="#d4a843"/></svg>
+      <div class="bc-title">Join the Hunt</div>
+      <p class="bc-body">Enter the SOL amount you want to swap. Set slippage to 5–10% if needed. Confirm the transaction in Phantom. You are now in the goddess's army.</p>
+      <a class="bc-link bc-link-done">You're in the hunt ✓</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <canvas class="footer-canvas" id="footerCanvas"></canvas>
+  <div class="footer-inner">
+    <div class="footer-top-row">
+      <div class="footer-brand">
+        <div class="footer-logo">ARTEMIS</div>
+        <div class="footer-tagline">$ARTMS · Artemis II Mission · Solana · Born April 1, 2026</div>
+      </div>
+      <div class="footer-soc">
+        <a href="https://x.com/axelblaze_dev" target="_blank" class="fsoc-btn">𝕏 Twitter</a>
+        <a href="https://pump.fun/coin/CB68kUS1jaiVLQ2sCHwj7hRAW9kHLgetkTnXfFkCpump" target="_blank" class="fsoc-btn">pump.fun</a>
+        <a href="https://dexscreener.com" target="_blank" class="fsoc-btn">Dexscreener</a>
+      </div>
+    </div>
+    <div class="footer-rule"></div>
+    <p class="footer-disc">$ARTMS is a memecoin created for entertainment purposes only. It has no intrinsic value or expectation of financial return. Cryptocurrency investments carry extreme risk of total loss. This is not financial advice. Always conduct your own research. Past performance is not indicative of future results.</p>
+    <p class="footer-copy">&copy; 2026 Artemis · $ARTMS · Solana</p>
+  </div>
+</footer>
+
+<script src="images.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

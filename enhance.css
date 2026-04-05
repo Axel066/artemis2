@@ -1,0 +1,668 @@
+/* ============================================================
+   ARTEMIS $ARTMS — enhance.css v2
+   UI/UX Pro Max · Bold Aurora-Glassmorphism
+   Key principle: glass needs color behind it to be visible
+   ============================================================ */
+
+/* ── EXTENDED TOKENS ──────────────────────────────────────── */
+:root {
+  --violet:      #7c3aed;
+  --indigo:      #4f46e5;
+  --teal:        #0d9488;
+
+  /* Glass — lighter than existing surfaces so the blur shows */
+  --glass:       rgba(24, 18, 58, 0.78);
+  --glass-lite:  rgba(30, 24, 70, 0.65);
+  --glass-hi:    rgba(255,255,255,0.055);
+  --glass-border-gold:  rgba(212,168,67,0.28);
+  --glass-border-blue:  rgba(79,195,247,0.22);
+  --glass-border-dim:   rgba(255,255,255,0.10);
+
+  /* Glow shadows */
+  --card-glow-gold:   0 0 0 1px rgba(212,168,67,0.18), 0 8px 40px rgba(0,0,0,0.55), 0 0 60px rgba(212,168,67,0.10);
+  --card-glow-blue:   0 0 0 1px rgba(79,195,247,0.18),  0 8px 40px rgba(0,0,0,0.55), 0 0 60px rgba(79,195,247,0.10);
+  --card-glow-violet: 0 0 0 1px rgba(124,58,237,0.18),  0 8px 40px rgba(0,0,0,0.55), 0 0 60px rgba(124,58,237,0.10);
+}
+
+/* ── SCROLLBAR ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #02000a; }
+::-webkit-scrollbar-thumb { background: rgba(212,168,67,0.35); border-radius: 3px; }
+
+/* ── GLOBAL BODY AURORA ───────────────────────────────────── */
+/* Large, slow-drifting ambient orbs that create colored depth
+   behind glass elements throughout the whole page */
+body {
+  background: #02000a;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 900px 700px at 10vw  15vh, rgba(79,70,229,0.12)  0%, transparent 70%),
+    radial-gradient(ellipse 700px 600px at 90vw  80vh, rgba(124,58,237,0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 600px 500px at 50vw  5vh,  rgba(79,195,247,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 500px 400px at 80vw  30vh, rgba(13,148,136,0.06) 0%, transparent 55%);
+  animation: driftOrbs 30s ease-in-out infinite alternate;
+}
+
+@keyframes driftOrbs {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-30px, 40px) scale(1.05); }
+  100% { transform: translate(20px, -30px) scale(0.97); }
+}
+
+/* ── NAVIGATION ───────────────────────────────────────────── */
+.nav {
+  background: rgba(2, 0, 10, 0.55) !important;
+  backdrop-filter: blur(28px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(212,168,67,0.12) !important;
+}
+.nav.scrolled {
+  background: rgba(2, 0, 10, 0.85) !important;
+  border-bottom-color: rgba(212,168,67,0.18) !important;
+  box-shadow: 0 1px 0 rgba(212,168,67,0.06), 0 12px 40px rgba(0,0,0,0.5) !important;
+}
+
+/* Buy button — shimmer sweep */
+.nav-buy {
+  position: relative; overflow: hidden;
+  box-shadow: 0 0 24px rgba(212,168,67,0.22) !important;
+}
+.nav-buy::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%);
+  background-size: 200% 100%;
+  animation: shimmer 2.8s ease-in-out infinite;
+}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+/* Strong visible aurora orb top-right */
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -5vw; top: -8vh;
+  width: 55vw; height: 70vh;
+  border-radius: 50%;
+  pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse at center,
+    rgba(79,70,229,0.18) 0%,
+    rgba(124,58,237,0.10) 35%,
+    rgba(79,195,247,0.05) 60%,
+    transparent 80%);
+  filter: blur(40px);
+  animation: heroOrbFloat 18s ease-in-out infinite alternate;
+}
+/* Bottom-left warm glow */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: -5vw; bottom: -5vh;
+  width: 40vw; height: 50vh;
+  border-radius: 50%;
+  pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse at center,
+    rgba(212,168,67,0.08) 0%,
+    rgba(180,100,20,0.05) 40%,
+    transparent 70%);
+  filter: blur(60px);
+}
+
+@keyframes heroOrbFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-40px, 60px) scale(1.1); }
+}
+
+/* Hero H1 — stronger gold glow */
+.h1-mis {
+  text-shadow:
+    0 0 50px rgba(212,168,67,0.65),
+    0 0 120px rgba(212,168,67,0.25),
+    0 0 220px rgba(212,168,67,0.10) !important;
+}
+.h1-arte {
+  text-shadow: 0 0 80px rgba(255,255,255,0.08);
+}
+
+/* Countdown glass — clearly lighter than page bg */
+.hcd-unit {
+  background: rgba(26, 20, 62, 0.80) !important;
+  border: 1px solid rgba(212,168,67,0.22) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 4px 20px rgba(0,0,0,0.4) !important;
+}
+.hcd-val {
+  text-shadow: 0 0 30px rgba(212,168,67,0.35) !important;
+}
+
+/* CTA buttons */
+.btn-gold {
+  position: relative; overflow: hidden;
+  box-shadow: 0 0 30px rgba(212,168,67,0.30), 0 4px 20px rgba(0,0,0,0.4) !important;
+  letter-spacing: 4px;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.20) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+.btn-gold:hover {
+  box-shadow: 0 0 50px rgba(212,168,67,0.50), 0 8px 40px rgba(0,0,0,0.5) !important;
+  transform: translateY(-3px);
+}
+.btn-ghost {
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.btn-ghost:hover {
+  box-shadow: 0 0 24px rgba(212,168,67,0.18), inset 0 1px 0 rgba(255,255,255,0.06) !important;
+}
+
+/* Hero eyebrow */
+.hero-eyebrow {
+  background: rgba(79,195,247,0.08) !important;
+  border: 1px solid rgba(79,195,247,0.28) !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 24px rgba(79,195,247,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.ms-val {
+  text-shadow: 0 0 24px rgba(212,168,67,0.45) !important;
+}
+
+/* ── TICKER ───────────────────────────────────────────────── */
+.ticker-bar {
+  background: linear-gradient(90deg, #060316 0%, #09042a 50%, #060316 100%) !important;
+  border-color: rgba(212,168,67,0.16) !important;
+}
+.ti { color: var(--gold-lt) !important; opacity: 0.8 !important; }
+
+/* ── SECTION AURORA ───────────────────────────────────────── */
+/* Aurora orb behind each section using inner-positioned element via
+   box-shadow trick on the section's ::before pseudo */
+
+/* Section title glow */
+.sec-title em {
+  text-shadow: 0 0 50px rgba(212,168,67,0.40), 0 0 120px rgba(212,168,67,0.15) !important;
+}
+
+/* ── MISSION SECTION ──────────────────────────────────────── */
+.mission-sec {
+  background: linear-gradient(180deg,
+    #060212 0%,
+    #070420 40%,
+    #04021a 100%) !important;
+  position: relative;
+}
+/* Big visible aurora behind stats */
+.mission-sec::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 60%, rgba(79,70,229,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 80% 30%, rgba(79,195,247,0.12) 0%, transparent 60%);
+}
+.mission-sec .sec-head,
+.space-map-wrap,
+.phase-bar,
+.mstat-grid,
+.mission-log { position: relative; z-index: 1; }
+
+/* Mission stat cards — glassmorphism */
+.mstat {
+  background: var(--glass) !important;
+  border: none;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+  position: relative; overflow: hidden;
+  transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease !important;
+}
+.mstat::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212,168,67,0.35) 50%, transparent 100%);
+}
+.mstat::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(79,70,229,0.25), transparent);
+}
+.mstat:hover {
+  background: var(--glass-lite) !important;
+  transform: translateY(-6px);
+  box-shadow: var(--card-glow-gold) !important;
+}
+.mstat-grid { background: rgba(124,58,237,0.12) !important; }
+
+/* SVG icons */
+.mstat-icon {
+  width: 38px; height: 38px;
+  margin: 0 auto 1rem;
+  color: var(--gold);
+  opacity: 0.80;
+  transition: opacity 0.3s, transform 0.35s;
+  filter: drop-shadow(0 0 8px rgba(212,168,67,0.30));
+}
+.mstat-icon svg { width: 100%; height: 100%; }
+.mstat:hover .mstat-icon { opacity: 1; transform: scale(1.1) translateY(-2px); filter: drop-shadow(0 0 14px rgba(212,168,67,0.55)); }
+.mstat-val { text-shadow: 0 0 25px rgba(212,168,67,0.35) !important; }
+
+/* Phase bar */
+.phase-bar {
+  background: rgba(14, 10, 36, 0.90) !important;
+  border-color: rgba(212,168,67,0.14) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* Mission log */
+.log-head {
+  background: rgba(18, 12, 44, 0.90) !important;
+  border-color: rgba(212,168,67,0.14) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* ── STORY SECTION ────────────────────────────────────────── */
+.story-sec {
+  background: linear-gradient(160deg,
+    #03010d 0%,
+    #060220 40%,
+    #04010e 100%) !important;
+  position: relative;
+}
+.story-sec::before {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 5% 40%,  rgba(124,58,237,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 95% 20%,  rgba(79,70,229,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 60% 100%, rgba(79,195,247,0.10) 0%, transparent 50%);
+}
+.story-layout, .story-bg-word { position: relative; z-index: 1; }
+
+.story-bg-word {
+  color: rgba(212,168,67,0.04) !important;
+  letter-spacing: 25px;
+}
+
+/* Story fact cards — glassmorphism (now visible because of aurora behind) */
+.story-fact-card {
+  background: var(--glass) !important;
+  border: 1px solid var(--glass-border-dim) !important;
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.07) !important;
+  transition: border-color 0.35s, transform 0.35s, box-shadow 0.35s !important;
+}
+.story-fact-card:hover {
+  border-color: var(--glass-border-gold) !important;
+  transform: translateY(-6px);
+  box-shadow:
+    0 28px 70px rgba(0,0,0,0.55),
+    0 0 50px rgba(124,58,237,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.09) !important;
+}
+.sfc-primary {
+  background: linear-gradient(145deg,
+    rgba(20,14,50,0.92) 0%,
+    rgba(30,18,68,0.88) 100%) !important;
+  border-color: rgba(212,168,67,0.22) !important;
+}
+.sfc-num { text-shadow: 0 0 70px rgba(212,168,67,0.45) !important; }
+
+/* sfb icon SVG styling */
+.sfc-icon {
+  width: 42px; height: 42px;
+  margin: 0 auto 0.6rem;
+  color: var(--gold);
+  opacity: 0.80;
+  filter: drop-shadow(0 0 10px rgba(212,168,67,0.30));
+}
+.sfc-icon svg { width: 100%; height: 100%; }
+
+.story-first-badge {
+  background: var(--glass) !important;
+  border: 1px solid var(--glass-border-dim) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06) !important;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s !important;
+}
+.story-first-badge:hover {
+  border-color: rgba(212,168,67,0.28) !important;
+  transform: translateX(5px);
+  box-shadow: -6px 0 30px rgba(124,58,237,0.12), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+.sfb-icon {
+  width: 30px; height: 30px;
+  flex-shrink: 0;
+  color: var(--gold);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 6px rgba(212,168,67,0.30));
+}
+.sfb-icon svg { width: 100%; height: 100%; }
+
+.story-bq {
+  background: linear-gradient(135deg, rgba(212,168,67,0.07) 0%, rgba(124,58,237,0.06) 100%) !important;
+  border-left: 2px solid var(--gold) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: -8px 0 40px rgba(212,168,67,0.06) !important;
+}
+
+.pill {
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.pill:hover {
+  box-shadow: 0 0 18px rgba(212,168,67,0.18), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+
+/* ── CREW SECTION ─────────────────────────────────────────── */
+.crew-sec {
+  background: linear-gradient(180deg, #060212 0%, #04010e 100%) !important;
+  position: relative;
+}
+.crew-sec::before {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 10% 15%,  rgba(124,58,237,0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 90% 85%,  rgba(79,195,247,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,  rgba(79,70,229,0.08)  0%, transparent 50%);
+}
+.crew-grid, .orion-info-bar { position: relative; z-index: 1; }
+
+/* Crew cards */
+.crew-card {
+  background: var(--glass) !important;
+  border: 1px solid var(--glass-border-dim) !important;
+  backdrop-filter: blur(24px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06) !important;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+.crew-card:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: var(--card-glow-gold) !important;
+}
+.crew-card-gold {
+  border-color: rgba(212,168,67,0.22) !important;
+}
+.crew-card-gold:hover {
+  border-color: rgba(212,168,67,0.45) !important;
+  box-shadow:
+    0 0 0 1px rgba(212,168,67,0.25),
+    0 28px 70px rgba(0,0,0,0.65),
+    0 0 70px rgba(212,168,67,0.18) !important;
+}
+.crew-card-blue {
+  border-color: rgba(79,195,247,0.22) !important;
+}
+.crew-card-blue:hover {
+  border-color: rgba(79,195,247,0.45) !important;
+  box-shadow:
+    0 0 0 1px rgba(79,195,247,0.22),
+    0 28px 70px rgba(0,0,0,0.65),
+    0 0 70px rgba(79,195,247,0.18) !important;
+}
+/* Top-edge shimmer line on all crew cards */
+.crew-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px; z-index: 5;
+  background: linear-gradient(90deg, transparent 0%, rgba(212,168,67,0.30) 50%, transparent 100%);
+}
+.crew-card-blue::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(79,195,247,0.30) 50%, transparent 100%);
+}
+
+/* Photo contrast */
+.cc-img { filter: contrast(1.10) brightness(0.85) saturate(0.92) !important; }
+.crew-card:hover .cc-img { filter: contrast(1.14) brightness(1.0) saturate(1.08) !important; }
+
+.css-v { text-shadow: 0 0 18px rgba(212,168,67,0.35) !important; }
+.cc-glow-gold { background: radial-gradient(ellipse at 50% 85%, rgba(212,168,67,0.28) 0%, transparent 65%) !important; }
+.cc-glow-blue { background: radial-gradient(ellipse at 50% 85%, rgba(79,195,247,0.22) 0%, transparent 65%) !important; }
+
+/* Orion bar */
+.orion-info-bar {
+  background: var(--glass) !important;
+  border: 1px solid rgba(212,168,67,0.18) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06) !important;
+}
+.oibs-v { text-shadow: 0 0 22px rgba(212,168,67,0.30) !important; }
+
+/* ── ROADMAP ──────────────────────────────────────────────── */
+.roadmap-sec {
+  background: linear-gradient(160deg, #03010a 0%, #060220 50%, #03010a 100%) !important;
+  position: relative;
+}
+.roadmap-sec::before {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 50% 80% at 0% 50%,   rgba(124,58,237,0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 100% 25%,  rgba(79,70,229,0.12)  0%, transparent 55%);
+}
+.roadmap-sec .sec-head, .rm-list { position: relative; z-index: 1; }
+
+/* Active node — strong glow */
+.rm-c-active {
+  border-color: var(--blue) !important;
+  box-shadow:
+    0 0 0 8px rgba(79,195,247,0.10),
+    0 0 0 18px rgba(79,195,247,0.04),
+    0 0 40px rgba(79,195,247,0.35) !important;
+}
+.rm-pulse { box-shadow: 0 0 20px rgba(79,195,247,0.6) !important; }
+.rm-c-done {
+  box-shadow: 0 0 0 4px rgba(212,168,67,0.12), 0 0 20px rgba(212,168,67,0.20) !important;
+}
+.rm-done .rm-title { text-shadow: 0 0 35px rgba(212,168,67,0.25) !important; }
+.rm-active .rm-line { background: linear-gradient(180deg, var(--gold) 0%, var(--border) 100%) !important; }
+
+/* ── TOKENOMICS ───────────────────────────────────────────── */
+.token-sec {
+  background: linear-gradient(180deg, #04011a 0%, #060318 100%) !important;
+  position: relative;
+}
+.token-sec::before {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 65% 55% at 25% 40%, rgba(124,58,237,0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 65%, rgba(79,195,247,0.10) 0%, transparent 55%);
+}
+.token-sec .sec-head, .token-layout, .ca-box { position: relative; z-index: 1; }
+
+.token-left {
+  background: var(--glass) !important;
+  backdrop-filter: blur(28px) !important;
+  -webkit-backdrop-filter: blur(28px) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07) !important;
+}
+.token-right { background: rgba(20,16,50,0.80) !important; backdrop-filter: blur(20px); }
+
+.tstat {
+  background: rgba(16, 12, 40, 0.88) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  position: relative; overflow: hidden;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s !important;
+}
+.tstat::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
+}
+.tstat:hover {
+  background: rgba(22, 16, 55, 0.95) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(0,0,0,0.5) !important;
+}
+.tstat-wide {
+  background: rgba(18, 14, 46, 0.90) !important;
+  backdrop-filter: blur(20px) !important;
+  position: relative;
+}
+.tstat-wide::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,168,67,0.25), transparent);
+}
+.tstat-wide .tstat-val { text-shadow: 0 0 50px rgba(212,168,67,0.40) !important; }
+.tl-num { text-shadow: 0 0 50px rgba(212,168,67,0.40) !important; }
+
+.ca-box {
+  background: var(--glass) !important;
+  border: 1px solid rgba(212,168,67,0.18) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06) !important;
+  transition: border-color 0.35s, box-shadow 0.35s !important;
+}
+.ca-box:hover {
+  border-color: rgba(212,168,67,0.35) !important;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.55), 0 0 60px rgba(212,168,67,0.10), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+.ca-btn {
+  position: relative; overflow: hidden;
+  box-shadow: 0 4px 20px rgba(212,168,67,0.25) !important;
+  letter-spacing: 4px;
+}
+.ca-btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+/* ── HOW TO BUY ───────────────────────────────────────────── */
+.buy-sec {
+  background: linear-gradient(180deg, #03010e 0%, #06021e 100%) !important;
+  position: relative;
+}
+.buy-sec::before {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 0%,   rgba(124,58,237,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 90% 100%,  rgba(79,195,247,0.08)  0%, transparent 50%);
+}
+.buy-sec .sec-head, .buy-grid { position: relative; z-index: 1; }
+
+.buy-card {
+  background: var(--glass) !important;
+  border-right: 1px solid rgba(255,255,255,0.07) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06) !important;
+  transition: background 0.35s, transform 0.35s, box-shadow 0.35s !important;
+}
+.buy-card:hover {
+  background: rgba(26, 18, 64, 0.95) !important;
+  transform: translateY(-8px) !important;
+  box-shadow:
+    0 28px 60px rgba(0,0,0,0.55),
+    0 0 50px rgba(124,58,237,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.09) !important;
+}
+.buy-card::before {
+  background: linear-gradient(90deg,
+    rgba(212,168,67,0.0) 0%,
+    rgba(212,168,67,0.8) 50%,
+    rgba(212,168,67,0.0) 100%) !important;
+}
+.bc-icon {
+  filter: drop-shadow(0 0 14px rgba(212,168,67,0.28)) !important;
+  transition: filter 0.35s, transform 0.35s !important;
+}
+.buy-card:hover .bc-icon {
+  filter: drop-shadow(0 0 24px rgba(212,168,67,0.55)) !important;
+  transform: scale(1.10) translateY(-3px) !important;
+}
+.bc-num { opacity: 0.04 !important; -webkit-text-stroke: 1px rgba(212,168,67,0.07); }
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+.footer {
+  background: #02000a !important;
+  position: relative;
+}
+.footer::before {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%,   rgba(124,58,237,0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 5% 100%,   rgba(79,70,229,0.10)  0%, transparent 50%);
+}
+.footer-inner, .footer-canvas { position: relative; z-index: 1; }
+.footer-logo {
+  text-shadow:
+    0 0 70px rgba(212,168,67,0.30),
+    0 0 140px rgba(212,168,67,0.10) !important;
+}
+.fsoc-btn {
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  transition: border-color 0.3s, background 0.3s, transform 0.25s, box-shadow 0.3s !important;
+}
+.fsoc-btn:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 28px rgba(212,168,67,0.14), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+}
+
+/* ── FOCUS / A11Y ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ── KEYFRAMES ────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ── REDUCED MOTION ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .hero::before,
+  .nav-buy::before,
+  .btn-gold::before,
+  .ca-btn::before  { animation: none !important; }
+  [data-anim]      { transition: none !important; }
+  .buy-card:hover,
+  .story-fact-card:hover,
+  .crew-card:hover,
+  .mstat:hover     { transform: none !important; }
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  body::before { filter: blur(20px); }
+  .mstat   { backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; }
+  .crew-card { backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; }
+  .story-fact-card { backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; }
+  .buy-card { backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important; }
+}
+@media (max-width: 640px) {
+  .hero::before { display: none; }
+  .buy-card:hover { transform: none !important; }
+}
